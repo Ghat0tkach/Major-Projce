@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Support Desk</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== CSS Variables & Globals ========== */
+    :root {
+      --bg: #fbf9f6; 
+      --surface: #ffffff;
+      --surface-hover: #f5f2ed;
+      --surface-elevated: #ffffff;
+      --accent: #cd6b53; 
+      --accent-dim: #fdf3f0;
+      --text-primary: #322f2d; 
+      --text-secondary: #79736e;
+      --danger: #d9534f;
+      --danger-dim: #fdedec;
+      --border: #e8e3dc;
+      
+      --sidebar-w: 260px;
+      --font-sans: 'Albert Sans', sans-serif;
+      --font-serif: 'Newsreader', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    input, button, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ========== Layout ========== */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background-color: var(--bg);
+      border-right: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 3.5rem 4rem;
+      max-width: 1200px;
+    }
+
+    /* ========== Sidebar Navigation ========== */
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover {
+      background-color: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-link.active {
+      background-color: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    /* ========== Components ========== */
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+    }
+
+    .panel-header {
+      margin-bottom: 2rem;
+    }
+
+    .panel-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .text-accent { color: var(--accent); }
+    .text-danger { color: var(--danger); }
+    .text-muted { color: var(--text-secondary); }
+    .text-sm { font-size: 0.85rem; }
+
+    /* ========== Forms ========== */
+    .form-group { margin-bottom: 1.5rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .form-input {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    /* ========== Buttons ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.85rem 1.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: #bd5942;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+    }
+
+    /* ========== Status dots & Data Rows ========== */
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+    }
+    .status-completed { background-color: #519b79; }
+    .status-pending { background-color: #e5a93d; }
+    .status-cancelled { background-color: var(--danger); }
+    .status-active { background-color: var(--accent); }
+
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ========== Page Header & Animation ========== */
+    .page-header {
+      margin-bottom: 3rem;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .animate-fade-in { animation: fadeIn 0.6s ease forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== Grids ========== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    /* ========== Single Page App Routing via JS ========== */
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div style="margin-bottom: 3rem; padding-left: 1rem;">
+        <h1 style="font-size: 1.25rem; letter-spacing: -0.01em; color: var(--accent);">Medly</h1>
+        <p class="text-muted text-sm">Support Agent Desk</p>
+      </div>
+      
+      <nav style="display: flex; flex-direction: column; gap: 0.25rem;">
+        <a href="#" class="nav-link active" data-page="overview">Overview</a>
+        <a href="#" class="nav-link" data-page="context">Patient Context</a>
+        <a href="#" class="nav-link" data-page="transactions">Transactions</a>
+        <a href="#" class="nav-link" data-page="bookings">Appointments</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- ================= OVERVIEW PAGE ================= -->
+      <div id="overview" class="page active animate-fade-in">
+        <header class="page-header">
+          <h1 class="page-title">Good morning, Agent.</h1>
+          <p class="text-muted">Here is the current clinic overview.</p>
+        </header>
+        
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="text-sm text-muted" style="margin-bottom: 0.5rem;">Active AI Calls</div>
+            <div style="font-size: 2rem; font-family: var(--font-serif); color: var(--accent);">3</div>
+          </div>
+          <div class="stat-card">
+            <div class="text-sm text-muted" style="margin-bottom: 0.5rem;">Today's Appointments</div>
+            <div style="font-size: 2rem; font-family: var(--font-serif);">42</div>
+          </div>
+          <div class="stat-card">
+            <div class="text-sm text-muted" style="margin-bottom: 0.5rem;">Resolved via AI</div>
+            <div style="font-size: 2rem; font-family: var(--font-serif);">89%</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="panel-title" style="font-size: 1.25rem;">Quick Actions</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <a href="#" data-link="context" class="btn" style="text-decoration: none;">Inject Patient Context</a>
+            <a href="#" data-link="bookings" class="btn btn-secondary" style="text-decoration: none;">View Appointments</a>
+            <a href="#" data-link="transactions" class="btn btn-secondary" style="text-decoration: none;">Check Payments</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ================= PATIENT CONTEXT PAGE ================= -->
+      <div id="context" class="page animate-fade-in">
+        <header class="page-header">
+          <h1 class="page-title">Patient Context</h1>
+          <p class="text-muted">Inject relevant patient details for the AI agent before call routing.</p>
+        </header>
+
+        <div class="panel" style="max-width: 700px;">
+          <div class="panel-header">
+            <h2 class="panel-title" style="font-size: 1.25rem;">Update Active Session</h2>
+          </div>
+          
+          <form id="context-form">
+            <div class="form-group">
+              <label class="form-label">Clinic Knowledge Base (`clinic.txt`)</label>
+              <textarea id="clinic-context-text" class="form-input" rows="12" placeholder="Edit clinic timings, doctor details, fees, and policies..."></textarea>
+            </div>
+            <div style="margin-top: 1rem; display:flex; align-items:center; gap:1rem;">
+              <button type="submit" class="btn">Save Clinic Context</button>
+              <span id="context-save-status" class="text-sm text-muted"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+      <!-- ================= TRANSACTIONS PAGE ================= -->
+      <div id="transactions" class="page animate-fade-in">
+        <header class="page-header">
+          <h1 class="page-title">Transactions</h1>
+          <p class="text-muted">Recent payments and billing history.</p>
+        </header>
+
+        <div class="panel">
+          <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+            <h2 class="panel-title" style="font-size: 1.25rem;">Payment History</h2>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <span id="transactions-source" class="text-sm text-muted"></span>
+              <button id="refresh-transactions-btn" class="btn btn-secondary" type="button">Refresh</button>
+            </div>
+          </div>
+          <div id="transactions-list"></div>
+        </div>
+      </div>
+
+
+      <!-- ================= APPOINTMENTS PAGE ================= -->
+      <div id="bookings" class="page animate-fade-in">
+        <header class="page-header">
+          <h1 class="page-title">Appointments</h1>
+          <p class="text-muted">Manage clinic schedule and patient visits.</p>
+        </header>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" style="font-size: 1.25rem;">Upcoming Schedule</h2>
+          </div>
+          <div id="bookings-list"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Vanilla JS for interactivity -->
+  <script>
+    function switchPage(pageId) {
+      // 1. Update active sidebar link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // 2. Hide all pages and show the active one
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+        
+        // Reset CSS animation so it re-triggers when shown
+        page.style.animation = 'none';
+        page.offsetHeight; /* trigger reflow */
+        page.style.animation = null; 
+      });
+
+      // 3. Show target page
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+    }
+
+    // Sidebar navigation click handlers
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchPage(link.getAttribute('data-page'));
+      });
+    });
+
+    // Quick Actions (buttons) click handlers
+    document.querySelectorAll('a[data-link]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchPage(btn.getAttribute('data-link'));
+      });
+    });
+
+    async function loadClinicContext() {
+      const res = await fetch('/api/clinic-context');
+      const data = await res.json();
+      const textArea = document.getElementById('clinic-context-text');
+      if (textArea) textArea.value = data.text || '';
+    }
+
+    function statusDotClass(status) {
+      if (status === 'paid' || status === 'confirmed') return 'status-completed';
+      if (status === 'pending' || status === 'created' || status === 'pending_payment') return 'status-pending';
+      if (status === 'cancelled' || status === 'failed') return 'status-cancelled';
+      return 'status-active';
+    }
+
+    async function loadTransactions(force = false) {
+      const res = await fetch(`/api/transactions/recent?count=10&force=${force ? 'true' : 'false'}`);
+      const data = await res.json();
+      console.log(data);
+      const el = document.getElementById('transactions-list');
+      const sourceEl = document.getElementById('transactions-source');
+      if (!el) return;
+      if (sourceEl) {
+        const source = data.source === 'fallback' ? 'Local fallback' : 'Live Razorpay';
+        sourceEl.textContent = data.warning ? `${source} (${data.warning})` : source;
+      }
+      if (!data.items || data.items.length === 0) {
+        el.innerHTML = '<div class="text-muted">No recent transactions.</div>';
+        return;
+      }
+      el.innerHTML = data.items.map((tx) => {
+        const created = tx.created_at ? new Date(tx.created_at).toLocaleString() : '-';
+        const amount = typeof tx.amount_inr === 'number' ? `₹${tx.amount_inr.toFixed(2)}` : '₹0.00';
+        return `
+          <div class="data-row">
+            <div>
+              <div style="font-weight: 500;">${tx.customer_contact || 'Unknown customer'}</div>
+              <div class="text-sm text-muted">${tx.id || '-'} • ${created}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 500;">${amount}</div>
+              <div class="text-sm" style="display: flex; align-items: center; justify-content: flex-end; margin-top: 0.2rem; text-transform: capitalize;">
+                <span class="status-indicator ${statusDotClass(tx.status)}"></span>
+                ${tx.status || 'unknown'}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadBookings() {
+      const res = await fetch('/api/bookings');
+      const data = await res.json();
+      const el = document.getElementById('bookings-list');
+      if (!el) return;
+      if (!data.items || data.items.length === 0) {
+        el.innerHTML = '<div class="text-muted">No bookings yet.</div>';
+        return;
+      }
+      el.innerHTML = data.items.map((bk) => `
+        <div class="data-row">
+          <div>
+            <div style="font-weight: 500;">${bk.caller_phone || 'Unknown caller'}</div>
+            <div class="text-sm text-muted">${bk.booking_id || '-'} • ${bk.status || 'unknown'}</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-weight: 500;">${bk.appointment_date || '-'}</div>
+            <div class="text-sm" style="display: flex; align-items: center; justify-content: flex-end; margin-top: 0.2rem; text-transform: capitalize;">
+              <span class="status-indicator ${statusDotClass(bk.status)}"></span>
+              ${bk.slot || '-'}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Context form: save clinic.txt
+    const contextForm = document.getElementById('context-form');
+    if (contextForm) {
+      contextForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.textContent;
+        const statusEl = document.getElementById('context-save-status');
+        const text = document.getElementById('clinic-context-text')?.value || '';
+        
+        btn.textContent = 'Saving...';
+        btn.disabled = true;
+        if (statusEl) statusEl.textContent = '';
+        try {
+          const res = await fetch('/api/clinic-context', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text }),
+          });
+          if (!res.ok) throw new Error('Failed to save');
+          if (statusEl) statusEl.textContent = 'Saved';
+        } catch (err) {
+          if (statusEl) statusEl.textContent = 'Save failed';
+        } finally {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }
+      });
+    }
+
+    loadClinicContext();
+    loadTransactions();
+    loadBookings();
+
+    const refreshBtn = document.getElementById('refresh-transactions-btn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', async () => {
+        const originalText = refreshBtn.textContent;
+        refreshBtn.textContent = 'Refreshing...';
+        refreshBtn.disabled = true;
+        try {
+          await loadTransactions(true);
+        } finally {
+          refreshBtn.textContent = originalText;
+          refreshBtn.disabled = false;
+        }
+      });
+    }
+
+    // Auto-refresh transaction history every 5 minutes.
+    setInterval(() => {
+      loadTransactions();
+    }, 5 * 60 * 1000);
+  </script>
+</body>
+</html>

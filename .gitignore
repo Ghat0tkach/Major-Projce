@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+knowledge_base/chroma_store/*
+!knowledge_base/chroma_store/.gitkeep

@@ -1,0 +1,31 @@
+fastapi
+uvicorn[standard]
+websockets
+python-dotenv
+pydantic-settings
+
+# Twilio
+twilio
+
+# AI / LLM
+groq
+
+# Sarvam AI
+sarvamai
+
+# Audio processing
+audioop-lts
+numpy
+torch
+torchaudio
+
+# Vector DB
+chromadb
+
+# Storage
+redis[asyncio]
+aioredis
+
+# Utilities
+httpx
+aiofiles

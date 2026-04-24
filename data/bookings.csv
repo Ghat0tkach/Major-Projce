@@ -1,0 +1,3 @@
+booking_id,appointment_date,slot,caller_phone,status,payment_link_id,payment_link_url,created_at
+bk_7e39784b7d75,2026-04-25,6:00 PM,+917000686795,pending_payment,plink_Sh5cmcbJ9CN9pC,https://rzp.io/rzp/UoXhvkL,2026-04-23T21:54:18.053701
+bk_43245f0fd478,2026-04-25,10:00 AM,+917000686795,pending_payment,plink_Sh5nstuIpw3mZf,https://rzp.io/rzp/W8lmIV9,2026-04-23T22:04:48.562588

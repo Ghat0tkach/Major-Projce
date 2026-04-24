@@ -1,0 +1,25 @@
+Clinic Information
+
+Clinic Name: Sunrise Family Clinic
+Address: 12 Health Street, Downtown
+Phone: +91-98765-43210
+Email: contact@sunriseclinic.com
+
+Working Hours:
+- Monday to Friday: 9:00 AM - 1:00 PM, 4:00 PM - 8:00 PM
+- Saturday: 9:00 AM - 2:00 PM
+- Sunday: Closed
+
+Doctor Availability:
+- Only one doctor is available: Dr. Rohan (General Physician).
+- Dr. Rohan consultation timings: 10:00 AM - 1:00 PM, 5:00 PM - 8:00 PM
+- No other doctor is currently available.
+
+Appointment Information:
+- Walk-in and prior appointments both available.
+- Appointment booking hours: 9:00 AM - 7:00 PM
+- For faster service, patients are encouraged to pre-book by phone.
+
+Emergency Note:
+- In case of medical emergency, call local emergency services immediately.
+- For urgent but non-life-threatening concerns, call the clinic phone number.
